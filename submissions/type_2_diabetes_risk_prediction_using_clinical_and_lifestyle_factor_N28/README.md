@@ -58,3 +58,31 @@ type_2_diabetes_risk_prediction_using_clinical_and_lifestyle_factor_N28/
 ├── requirements.txt                                  # Danh sách thư viện Python và phiên bản cố định
 ├── submission.json                                   # Thông tin khai báo bài nộp
 └── README.md                                         # Tài liệu hướng dẫn này
+```
+
+---
+
+## 3. Hướng dẫn chạy lại từ clone sạch (Reproducibility)
+
+### Bước 1: Nguồn dữ liệu
+Dữ liệu gốc là khảo sát công khai **CDC Behavioral Risk Factor Surveillance System (BRFSS) 2022** (`LLCP2022XPT.zip`, tải trực tiếp tại [https://www.cdc.gov/brfss/annual_data/2022/files/LLCP2022XPT.zip](https://www.cdc.gov/brfss/annual_data/2022/files/LLCP2022XPT.zip)).
+- Không commit file `.XPT` thô lên Git.
+- Mã nguồn trong notebook đã tích hợp sẵn lệnh tự động tải về, kiểm tra tính toàn vẹn và giải nén trực tiếp từ máy chủ CDC khi thực thi.
+
+### Bước 2: Clone repo và cài đặt môi trường
+```bash
+git clone https://github.com/karma245/hmyt-project.git
+cd hmyt-project
+git checkout gd6-evaluation-xai
+cd submissions/type_2_diabetes_risk_prediction_using_clinical_and_lifestyle_factor_N28
+pip install -r requirements.txt
+```
+
+### Bước 3: Thực thi lại toàn bộ pipeline
+```bash
+jupyter nbconvert --to notebook --execute --inplace Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb
+```
+
+- **Seed cố định:** `RANDOM_STATE = 42`
+- **Môi trường khuyến nghị:** Python 3.x (đã kiểm chứng trên Google Colab CPU với toàn bộ thư viện ghim `==` trong `requirements.txt`).
+- **Kết quả đầu ra sau khi chạy:** Notebook sẽ tự động sinh lại `model_results_summary.csv`, `ablation_results.csv`, các biểu đồ EDA, ROC/Calibration curves và `fig4_shap_summary.png`.
