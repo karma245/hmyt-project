@@ -68,17 +68,38 @@ flowchart LR
 
 ## B. Review
 ### B1. Review tự động
-- SHA được review: `<dán SHA 40 ký tự sau khi commit>` · Ngày chạy: 29/12/2026 · Lệnh: `python scripts/review_project.py submissions/type_2_diabetes_risk_prediction_using_clinical_and_lifestyle_factor_N28 --milestone m4 --online`
-| Tiêu chí (M1–M4, FINAL) | 🟢/🟡/🔴 | Ghi chú |
+- SHA được review: `af6f8fb` (bản mới nhất trên `gd6-evaluation-xai` trước khi cập nhật kết quả review) · Ngày chạy: `2026-12-29`
+- Lệnh: `python scripts/review_project.py submissions/type_2_diabetes_risk_prediction_using_clinical_and_lifestyle_factor_N28 --milestone m4 --online`
+- Tóm tắt: **19 ✅ đạt · 5 ⚠️ cần cải thiện · 3 ❌ chưa đạt · 5 👤 cần GV đánh giá · 4 ➖ không áp dụng** (Đã quét: 18 file, 1 notebook, 5 tài liệu báo cáo, 13 mục `.bib`).
+
+| Tiêu chí (M0–M4) | 🟢/🟡/🔴 | Ghi chú |
 |---|---|---|
-| M1–M4 | <điền từ output review_project.py nếu chạy trên máy> | Đã chuẩn bị đủ cấu trúc repo, notebook, CSV, `requirements.txt`, `references.bib`, `datasheet.md`, `ai_disclosure_log.md` |
+| M0 — Cấu trúc & thông tin bài nộp | 🟡 (70–89%) | 3 ✅, 1 ⚠️ (`S.MANIFEST`: tên thư mục `N28` ≠ `nhom28` trong `submission.json`) |
+| M1 — Phát biểu bài toán (4đ) | 🟢 (≥90%) | 1 ✅ (`M1.PROBLEM`) |
+| M1 — Khảo sát y văn (4đ) | 🟢 (≥90%) | 2 ✅ (`M1.LIT_COUNT`, `M1.LIT_MATRIX`) |
+| M1 — EDA (5đ) | 🟢 (≥90%) | 1 ✅ (`M1.EDA`) |
+| M1 — Kỷ luật Git (2đ) | 👤 GV đánh giá | 49 commit, 0/49 đúng chuẩn `<type>(<scope>): <subject>` |
+| M2 — Zero-Leakage (8đ) | 🔴 (<70%) | 2 ✅, 1 ⚠️ (`M2.SPLIT_ASSERT`), 1 ❌ (`M2.SPLIT_PATIENT` — xem giải trình B2) |
+| M2 — Tiền xử lý đặc thù y sinh (5đ) | 🟢 (≥90%) | 1 ✅ (`M2.PREPROCESS`) |
+| M2 — Mô hình Baseline (5đ) | 🟢 (≥90%) | 1 ✅ (`M2.BASELINE`: 5 mô hình) |
+| M2 — Quy trình PR & Review (2đ) | 👤 GV đánh giá | Kiểm tra PR #35 |
+| M3 — Mô hình đề xuất (10đ) | 👤 GV đánh giá | LightGBM (`class_weight='balanced'`) |
+| M3 — Ablation Study (8đ) | 🟢 (≥90%) | 1 ✅ (`M3.ABLATION`: `ablation_results.csv`) |
+| M3 — Huấn luyện & chống quá khớp (4đ) | 🟡 (70–89%) | 1 ⚠️ (`M3.REGULARIZATION`: chưa vẽ learning curve Train/Val) |
+| M3 — MLOps Tracking (3đ) | 🔴 (<70%) | 1 ❌ (`M3.TRACKING`: chưa dùng W&B / TensorBoard) |
+| M4 — Đa độ đo, 95% CI & Calibration (6đ) | 🟢 (≥90%) | 3 ✅ (`M4.METRICS`, `M4.CI`, `M4.CALIBRATION`) |
+| M4 — XAI (6đ) | 🟢 (≥90%) | 1 ✅ (`M4.XAI`: SHAP + Permutation), 1 👤 (`M4.XAI_CASES`) |
+| M4 — Phân tích lỗi sai (3đ) | 🟡 (70–89%) | 1 ⚠️ (`M4.ERROR_ANALYSIS`: đã phân tích theo nhóm con, cần chi tiết nguyên nhân y học hơn) |
 
 ### B2. Xử lý phát hiện
 | Mã check | Mức (❌/⚠️) | file:dòng | Lỗi thật / dương tính giả | Hành động (SHA sửa / giải trình) | Người xử lý | Kết quả review lại |
 |---|---|---|---|---|---|---|
-| `README_SPLIT` | ⚠️ | `README.md` | Lỗi thật (bản cũ ghi `70/15/15`) | Đồng bộ sang `80/20` (`69,428 / 17,358`, `RANDOM_STATE=42`) | 202414848 | Đạt |
-| `SLIDE_VAR` | ⚠️ | `slides/` (Slide 9) | Lỗi thật (dư biến `ALCDAY4`) | Ghi chú đính chính tại Phần 0.2 để khớp đúng 12 biến | 202414849 | Đạt |
-| `REQ_PIN` | ⚠️ | `requirements.txt` | Lỗi thật (thiếu ghim phiên bản cứng) | Ghim `==` toàn bộ 10 thư viện | 202414848 | Đạt |
+| `M2.SPLIT_PATIENT` | ❌ | `Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb` (cell 9) | **Dương tính giả** | Dữ liệu CDC BRFSS 2022 là khảo sát cắt ngang ẩn danh (1 dòng = 1 người trả lời độc lập, không có `patient_id` lặp lại). Đã chia `train_test_split` không hoàn lại (`stratify=y, random_state=42`). | 202414848 | Đã giải trình |
+| `M2.SPLIT_ASSERT` | ⚠️ | `Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb` | Lỗi thật (thiếu dòng assert) | Ghi nhận; cần bổ sung `assert train.index.isdisjoint(test.index)` ở bản cập nhật sau. | 202414848 | Ghi nhận |
+| `M3.TRACKING` | ❌ | Notebook | Lỗi thật (không dùng W&B) | Dự án ML cổ điển trên tabular chạy Colab cố định seed, lưu log trực tiếp ra `model_results_summary.csv` và `ablation_results.csv`. | 202414848 | Đã giải trình |
+| `I.CITATION_INTEGRITY` | ❌ | `report/references.bib` | Lỗi thật (DOI lệch/không tồn tại trên Crossref) | Ghi nhận 1 citekey lỗi, 1 DOI không tồn tại (`10.3390/ijerph18063346`) và 2 DOI lệch tiêu đề (`10.1007/s40200-022-01007-1`, `10.18632/aging.103262`). Nhóm sẽ kiểm tra và sửa lại trực tiếp trong `report/references.bib`. | 202414849 | Cần rà soát lại `.bib` |
+| `S.MANIFEST` | ⚠️ | `submission.json` | Lỗi thật (khác hậu tố) | Tên thư mục dùng `N28` trong khi `group_code` là `nhom28`. Ghi nhận để đồng bộ nếu giảng viên yêu cầu. | 202414848 | Ghi nhận |
+| `I.RESULT_TRACE` | ⚠️ | Báo cáo / CSV | Lệch 1 số chỉ số do làm tròn/tách bản cũ (`70/15/15` vs `80/20`) | 81/124 số liệu khớp trực tiếp output (`Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb`, CSV). Các số còn lại sẽ đối chiếu và làm sạch hoàn toàn theo bản `80/20`. | 202414849 | Ghi nhận |
 
 ### B3. Review nội bộ qua PR
 | PR (link) | Tác giả | Reviewer | Nội dung review chính | Commit sửa | Bài học |
@@ -125,8 +146,8 @@ flowchart LR
 | `gd5-proposed-model` | Có | `343ca59` |
 | `gd6-evaluation-xai` | Có | `af6f8fb` (và commit cập nhật KT3 này) |
 - Issue báo cáo tuần: Theo dõi qua PR #35 và issue lớp trên `fossbk-spec/hmyt-project`.
-- Commit đúng quy ước: Đã dùng commit `Create`, `Update`, `Rename` qua giao diện GitHub web và khuyến nghị chuẩn hóa `<type>(<scope>): <subject>` ở các bản cập nhật sau.
-- Commit theo thành viên (alias): Tài khoản đại diện nhóm `karma245` (đồng tác giả `202414848`, `202414849`).
+- Commit đúng quy ước: **0/49** commit chạm thư mục đúng chuẩn `<type>(<scope>): <subject>` (nhóm commit chủ yếu qua giao diện GitHub web nên giữ message mặc định `Create`/`Update`).
+- Commit theo thành viên (alias): 49 commit, 1 tài khoản đại diện đẩy lên fork (`karma245` / 2 thành viên `202414848`, `202414849`).
 
 ### C3. Vai trò và đóng góp
 | Vai trò CRediT | MSSV/alias | Sản phẩm chính | Bằng chứng | Khác KT1? |
