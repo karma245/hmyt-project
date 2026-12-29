@@ -1,7 +1,7 @@
 # Bài kiểm tra lần 3 — N28 — type_2_diabetes_risk_prediction_using_clinical_and_lifestyle_factor_N28
 - Fork: https://github.com/karma245/hmyt-project · Nhánh: gd6-evaluation-xai
 - Thành viên (MSSV hoặc alias) và vai trò: 202414848 (Lead / ML Pipeline & RDM / Data Steward), 202414849 (EDA, Evaluation, XAI & Report)
-- SHA nộp KT2: <dán 40 ký tự SHA của KT2 nếu có> · Link KT1 trên Drive: https://drive.google.com/drive/folders/1tfcau5O2U9lfRNHjqg9twBCh4f-VwHrn?usp=sharing
+- SHA nộp KT2: c5231458dfe0f16f5a0b5401391ea2df53a9489b · Link KT1 trên Drive: https://drive.google.com/drive/folders/1tfcau5O2U9lfRNHjqg9twBCh4f-VwHrn?usp=sharing
 
 ## 0. Nối Bài kiểm tra 1 và 2
 ### 0.1. Truy vết cam kết
