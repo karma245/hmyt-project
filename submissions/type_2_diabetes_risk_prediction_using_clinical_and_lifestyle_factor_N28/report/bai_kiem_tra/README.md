@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|
 | KT1 | `kiem_tra_lan_1.pdf` | 14/10/2026 | MS Teams + Drive `02 Report/` | https://drive.google.com/drive/u/0/folders/1JxveRZ7tIA4GtWOIMsOVFe9JZCtVWUvC | Đã che họ tên, thay bằng MSSV `202414848`, `202414849` |
 | KT2 | `kiem_tra_lan_2.md` | 14/11/2026 | fork, nhánh `gd5-proposed-model` | 90dd164e1b824fea421f2196a0672cb1edf0d630 | Giữ nguyên nội dung bản gốc |
-| KT3 | `kiem_tra_lan_3.md` | 26/12/2026 | fork, nhánh `gd6-evaluation-xai` | 24741d890b0edf4d72c064dab73ce79349b63718 | |
+| KT3 | `kiem_tra_lan_3.md` | 26/12/2026 | fork, nhánh `gd6-evaluation-xai` | 9747cd7a20bd82de22d6d034924ae618ef6e60f0 | |
